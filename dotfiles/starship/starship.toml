@@ -99,6 +99,7 @@ staged = "[++$count](green) "
 renamed = "»$count "
 deleted = "[✘$count](red) "
 style = "green"
+use_git_executable = true
 
 [custom.jj-starship]
 when = "jj-starship detect"
