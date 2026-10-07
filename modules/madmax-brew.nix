@@ -13,6 +13,10 @@
       "tailscale"
       "xcodesorg/made/xcodes"
       # keep-sorted end
+
+      # for building taigikeyboard
+      "swift-protobuf"
+      "mingw-w64"
     ];
     casks = [
       # keep-sorted start
@@ -57,7 +61,7 @@
       "spotify"
       "stremio"
       "t3-code"
-      "taigikeyboard/tap/taigikeyboard"
+      # "taigikeyboard/tap/taigikeyboard"
       "tailscale-app"
       "telegram"
       "thaw@beta"
