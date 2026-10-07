@@ -17,6 +17,8 @@
       # for building taigikeyboard
       "swift-protobuf"
       "mingw-w64"
+      # nightly jj
+      "jujutsu"
     ];
     casks = [
       # keep-sorted start
