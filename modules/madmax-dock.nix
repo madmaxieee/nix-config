@@ -4,7 +4,7 @@
   system.defaults.dock = {
     persistent-apps = [
       "/System/Applications/Apps.app"
-      "/Applications/Rex Beta.app"
+      "/Applications/Rex.app"
       "/Applications/Ghostty.app"
       "/Applications/Ardia.app"
       "/Applications/Helium.app"
