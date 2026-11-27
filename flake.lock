@@ -453,11 +453,11 @@
     "sketchybar-app-font-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1793580486,
-        "narHash": "sha256-09bJ4Fywa/w8sfoo0yUxPAtK2Qr0AlnCNE/mAGXqb8M=",
+        "lastModified": 1795710059,
+        "narHash": "sha256-EtqpOSM+yjD9zYA6i+F6K1lYiKObH2jRc6/Jx0jhMV8=",
         "owner": "kvndrsslr",
         "repo": "sketchybar-app-font",
-        "rev": "357e25982dca1038acb8a6abb243192e8d09f9e0",
+        "rev": "596fd706a599f982db837ab79ddc1d045ab6cbd5",
         "type": "github"
       },
       "original": {
