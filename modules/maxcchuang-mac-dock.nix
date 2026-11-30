@@ -3,7 +3,8 @@
 {
   system.defaults.dock = {
     persistent-apps = [
-      "/System/Applications/Launchpad.app"
+      "/System/Applications/Apps.app"
+      "/Applications/Rex.app"
       "/Applications/Ghostty.app"
       "/Applications/Google Chrome.app"
       "${homeDirectory}/Applications/Chrome Apps.localized/Google Chat.app"

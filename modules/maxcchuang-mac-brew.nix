@@ -18,7 +18,6 @@
       "ghostty"
       "hammerspoon"
       "iina"
-      "jordanbaird-ice"
       "kitty"
       "meetingbar"
       "obsidian"
