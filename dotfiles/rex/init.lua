@@ -45,8 +45,12 @@ rex.bind("ctrl+space>n", "client.tab.next")
 rex.bind("ctrl+space>p", "client.tab.previous")
 rex.bind("ctrl+space>z", "pane.zoom")
 
+-- Vim-style splits: v puts the new pane on the right, h puts it below.
+rex.bind("ctrl+space>v", "pane.split.right")
+rex.bind("ctrl+space>-", "pane.split.down")
+
+-- ctrl+space>h is taken by the split above, so there is no focus-left here.
 for _, binding in ipairs({
-	{ "h", "left" },
 	{ "j", "down" },
 	{ "k", "up" },
 	{ "l", "right" },
