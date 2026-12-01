@@ -1,7 +1,8 @@
 # Rex configuration
 
 This directory is self-contained and does not require the Herdr configuration
-or plugins. Install `init.lua` and the Python files together in
+or plugins. Install `init.lua`, the `actions/` directory (custom Lua actions
+that `init.lua` loads with `require`), and the Python files together in
 `${XDG_CONFIG_HOME:-$HOME/.config}/rex/`.
 
 The session picker needs Rex, Python 3.11 or newer, and fzf on `PATH`. It also

@@ -37,11 +37,13 @@ in
   imports = [ ./zoxide.nix ];
 
   xdg.configFile."rex/init.lua".source = linkDotfile "rex/init.lua";
+  xdg.configFile."rex/actions".source = linkDotfile "rex/actions";
   xdg.configFile."rex/sesh-picker.py".source = linkDotfile "rex/sesh-picker.py";
   xdg.configFile."rex/citc.py".source = linkDotfile "rex/citc.py";
   xdg.configFile."rex/session_config.py".source = linkDotfile "rex/session_config.py";
   xdg.configFile."rex/agent-session-hook.py".source = linkDotfile "rex/agent-session-hook.py";
   xdg.configFile."rex/restart-agent.py".source = linkDotfile "rex/restart-agent.py";
+
   # Declares the rex global for lua_ls when editing ~/.config/rex/init.lua.
   xdg.configFile."rex/.luarc.json".source = linkDotfile "rex/.luarc.json";
 
