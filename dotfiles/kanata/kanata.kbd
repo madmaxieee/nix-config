@@ -1,0 +1,105 @@
+;; Kanata config. Linked to ~/.config/kanata/kanata.kbd by modules/kanata.nix.
+;; kanata doesn't watch this file. After editing, reload with a key bound to
+;; the `lrld` action, or restart the daemon:
+;;   sudo launchctl kickstart -k system/org.nixos.kanata
+;; Docs: https://github.com/jtroo/kanata/blob/main/docs/config.adoc
+;;
+;; More examples at the bottom. To use one, add its keys to `defsrc`, its
+;; actions to `deflayer base` in the same positions, and its aliases to
+;; `defalias`. Each example passes `kanata --check` on its own.
+
+;; Only remap the built-in keyboard. The Glove80 does home row mods in its own
+;; firmware; letting kanata grab it would apply them twice.
+;; List device names with `kanata --list`.
+(defcfg
+  process-unmapped-keys yes
+  ;; Resolve tap-hold immediately as tap when another key was pressed within
+  ;; 150 ms, preventing key-release stalls and accidental repeats while typing fast.
+  tap-hold-require-prior-idle 150
+  macos-dev-names-include (
+    "Apple Internal Keyboard / Trackpad"
+  )
+)
+
+;; Home row mods, matching the Glove80 layout: index = Cmd, middle = Option,
+;; ring = Ctrl, pinkies plain.
+;;
+;; Timing copied from the Glove80's ZMK `&mt`: flavor "tap-preferred",
+;; tapping_term_ms 200, quick-tap-ms 200. kanata's plain `tap-hold` is the
+;; tap-preferred equivalent (only holding past the timeout gives the
+;; modifier; pressing other keys meanwhile doesn't). Its first number is the
+;; quick-tap window: tap then press again within it to auto-repeat the letter.
+(defvar
+  quick-tap 200
+  tapping-term 200
+)
+
+(defsrc
+  f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  caps
+  s d f   j k l
+  fn
+)
+
+(defalias
+  s (tap-hold $quick-tap $tapping-term s lctl)
+  d (tap-hold $quick-tap $tapping-term d lalt)
+  f (tap-hold $quick-tap $tapping-term f lmet)
+  j (tap-hold $quick-tap $tapping-term j rmet)
+  k (tap-hold $quick-tap $tapping-term k ralt)
+  l (tap-hold $quick-tap $tapping-term l rctl)
+
+  ;; Caps Lock switches input source; Shift+Caps Lock is a real Caps Lock.
+  ;; Once kanata grabs the keyboard, macOS's own "Caps Lock switches input
+  ;; source" stops working, so Caps Lock sends F18, which modules/kanata.nix
+  ;; binds to "Select the previous input source".
+  cap (fork f18 caps (lsft rsft))
+
+  ;; The grabbed keyboard reports the top row as plain F1–F12, so restore the
+  ;; MacBook Pro (14", 2021) media functions. Hold fn for plain F-keys.
+  f1  (fork brdn f1  (fn))
+  f2  (fork brup f2  (fn))
+  f3  (fork mctl f3  (fn))
+  f4  (fork sls  f4  (fn))
+  f5  (fork dtn  f5  (fn))
+  f6  (fork dnd  f6  (fn))
+  f7  (fork prev f7  (fn))
+  f8  (fork pp   f8  (fn))
+  f9  (fork next f9  (fn))
+  f10 (fork mute f10 (fn))
+  f11 (fork vold f11 (fn))
+  f12 (fork volu f12 (fn))
+)
+
+(deflayer base
+  @f1  @f2  @f3  @f4  @f5  @f6  @f7  @f8  @f9  @f10 @f11 @f12
+  @cap
+  @s @d @f   @j @k @l
+  fn
+)
+
+;; --- Hyper on Right Command ------------------------------------------------
+;; Hold Right Command for Ctrl+Opt+Cmd+Shift, a modifier no app uses, which is
+;; handy for AeroSpace bindings.
+;;   (defsrc rmet)
+;;   (defalias hyp (multi lctl lalt lmet lsft))
+;;   (deflayer base @hyp)
+
+;; --- Space as a navigation layer -------------------------------------------
+;; Tap Space for a space; hold it and use h/j/k/l as arrow keys.
+;;   (defsrc spc h j k l)
+;;   (defalias spcnav (tap-hold 200 200 spc (layer-while-held nav)))
+;;   (deflayer base @spcnav _ _ _ _)
+;;   (deflayer nav  _       left down up rght)
+
+;; --- Esc on Left Control ---------------------------------------------------
+;; Tap Left Control for Esc, hold it for Control.
+;;   (defsrc lctl)
+;;   (defalias ctl (tap-hold 200 200 esc lctl))
+;;   (deflayer base @ctl)
+
+;; --- Reload key ------------------------------------------------------------
+;; Tap Esc for Esc; hold it for a second to reload this file.
+;;   (defsrc esc)
+;;   (defalias esc (tap-hold 200 1000 esc lrld))
+;;   (deflayer base @esc)

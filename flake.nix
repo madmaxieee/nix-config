@@ -174,6 +174,8 @@
       darwin_config =
         { pkgs, ... }:
         {
+          imports = [ ./modules/kanata.nix ];
+
           nixpkgs.config.allowUnfree = true;
           nixpkgs.overlays = overlays;
 
@@ -293,6 +295,8 @@
           })
 
           (import ./modules/window-management { wm = "aerospace"; })
+
+          { services.kanata.enable = true; }
 
           inputs.nix-index-database.darwinModules.nix-index
           { programs.nix-index-database.comma.enable = true; }
