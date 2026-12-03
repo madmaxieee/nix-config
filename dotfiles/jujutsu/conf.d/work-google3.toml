@@ -6,5 +6,6 @@
 [aliases]
 cc = ["piper", "citc"]
 cw = ["piper", "citc", "workspace"]
+fa = ["piper", "sync", "--all"] # Piper equivalent of "fetch all"
 up = ["piper", "upload"]
 ux = ["piper", "upload", "--exported"]
