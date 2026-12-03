@@ -119,17 +119,6 @@ in
       fi
     '';
 
-    # kanata.kbd maps Caps Lock to F18. Bind F18 to "Select the previous input
-    # source" (symbolic hotkey 60). `-dict-add` only replaces that one entry.
-    # Parameters: no character (65535), keycode 79 (F18), function-key flag.
-    system.activationScripts.postActivation.text = ''
-      echo "binding F18 to 'Select the previous input source'..." >&2
-      /usr/bin/sudo -u ${user} /usr/bin/defaults write com.apple.symbolichotkeys AppleSymbolicHotKeys -dict-add 60 \
-        '<dict><key>enabled</key><true/><key>value</key><dict><key>parameters</key><array><integer>65535</integer><integer>79</integer><integer>8388608</integer></array><key>type</key><string>standard</string></dict></dict>'
-      /bin/launchctl asuser "$(/usr/bin/id -u ${user})" /usr/bin/sudo -u ${user} \
-        /System/Library/PrivateFrameworks/SystemAdministration.framework/Resources/activateSettings -u || true
-    '';
-
     launchd.daemons.karabiner-vhid-daemon.serviceConfig = {
       Label = "org.nixos.karabiner-vhid-daemon";
       ProgramArguments = [ vhidDaemon ];

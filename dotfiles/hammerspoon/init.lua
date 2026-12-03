@@ -20,3 +20,7 @@ hs.window.animationDuration = 0
 require("wm")
 require("bindings")
 require("globals")
+
+if require("my_config").caps_lock_switches_input_source then
+    require("input-source")
+end

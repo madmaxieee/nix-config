@@ -49,11 +49,9 @@
   k (tap-hold $quick-tap $tapping-term k ralt)
   l (tap-hold $quick-tap $tapping-term l rctl)
 
-  ;; Caps Lock switches input source; Shift+Caps Lock is a real Caps Lock.
-  ;; Once kanata grabs the keyboard, macOS's own "Caps Lock switches input
-  ;; source" stops working, so Caps Lock sends F18, which modules/kanata.nix
-  ;; binds to "Select the previous input source".
-  cap (fork f18 caps (lsft rsft))
+  ;; Hammerspoon uses F20 to toggle ABC and the last CJK input source.
+  ;; Shift+Caps Lock toggles uppercase.
+  cap (fork f20 caps (lsft rsft))
 
   ;; The grabbed keyboard reports the top row as plain F1–F12, so restore the
   ;; MacBook Pro (14", 2021) media functions. Hold fn for plain F-keys.
