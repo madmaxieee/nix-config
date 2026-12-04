@@ -15,8 +15,38 @@ pager = "delta"
 bookmark_lines = 'bookmarks.map(|b| b.name() ++ "\n").join("")'
 
 [aliases]
-# keep-sorted start
-bms = ["log", "--no-graph", "-T", "bookmark_lines"]
+# keep-sorted start block=yes
+bms = ["util", "exec", "--", "bash", "-c", '''
+  args=(log --no-graph -T bookmark_lines)
+  if [[ -n ${JJ_WORKSPACE_ROOT:-} ]]; then
+    args=(-R "$JJ_WORKSPACE_ROOT" "${args[@]}")
+  fi
+  while (($# > 0)); do
+    case "$1" in
+      --)
+        args+=("$@")
+        break
+        ;;
+      -r|--revision|--revisions|-n|--limit|-T|--template|--tool|--context|-R|--repository|--at-op|--at-operation|--color|--config|--config-file)
+        args+=("$1")
+        shift
+        if (($# > 0)); then
+          args+=("$1")
+          shift
+        fi
+        ;;
+      -*)
+        args+=("$1")
+        shift
+        ;;
+      *)
+        args+=(-r "$1")
+        shift
+        ;;
+    esac
+  done
+  exec jj "${args[@]}"
+''', ""]
 d = ["diff"]
 dd = ["util", "exec", "--", "hunk", "diff"]
 e = ["edit"]
