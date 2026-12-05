@@ -25,9 +25,18 @@ in
 
     "nix-config/dotfiles/hammerspoon/extra_config.lua".source =
       linkDotfile "hammerspoon/extra_config-${profile}.lua";
+
+    # hack to make hammerspoon 2 find nix binaries
+    "nix-config/dotfiles/hammerspoon2/nix_path.js".text = ''
+      module.exports = "${config.home.profileDirectory}/bin:/run/current-system/sw/bin";
+    '';
+
+    "nix-config/dotfiles/hammerspoon2/extra_config.js".source =
+      linkDotfile "hammerspoon2/extra_config-${profile}.js";
   };
 
   xdg.configFile = {
+    "Hammerspoon2".source = linkDotfile "hammerspoon2";
     "skhd".source = linkDotfile "skhd";
     "yabai".source = linkDotfile "yabai";
     "aerospace".source = linkDotfile "aerospace";
