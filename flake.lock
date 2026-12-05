@@ -134,6 +134,22 @@
         "type": "github"
       }
     },
+    "hammerspoon-tap": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796431090,
+        "narHash": "sha256-lQ+zqqQKcjIvFI1l8pOafIAmEUuCS7E21RrQm0K5HRo=",
+        "owner": "Hammerspoon",
+        "repo": "homebrew-tap",
+        "rev": "185f5419883e43fdf1e21e27c801000121a4b799",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Hammerspoon",
+        "repo": "homebrew-tap",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -427,6 +443,7 @@
         "autopair-fish": "autopair-fish",
         "brew-src": "brew-src",
         "fzf-fish": "fzf-fish",
+        "hammerspoon-tap": "hammerspoon-tap",
         "home-manager": "home-manager",
         "hunk": "hunk",
         "jj-starship": "jj-starship",

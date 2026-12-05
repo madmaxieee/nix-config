@@ -46,6 +46,7 @@
       "google-chrome"
       "google-gemini"
       "hammerspoon"
+      "hammerspoon/tap/hammerspoon2"
       "iina"
       "inkscape"
       "kitty"

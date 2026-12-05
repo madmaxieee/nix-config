@@ -19,6 +19,10 @@
       flake = false;
     };
 
+    hammerspoon-tap = {
+      url = "github:Hammerspoon/homebrew-tap";
+      flake = false;
+    };
     lab421-tap = {
       url = "github:lab421/homebrew-tap";
       flake = false;
@@ -166,6 +170,7 @@
       };
 
       taps = {
+        "hammerspoon/homebrew-tap" = inputs.hammerspoon-tap;
         "lab421/homebrew-tap" = inputs.lab421-tap;
         "madmaxieee/homebrew-tap" = inputs.madmaxieee-tap;
         "mediosz/homebrew-tap" = inputs.mediosz-tap;
