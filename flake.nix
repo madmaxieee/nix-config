@@ -128,6 +128,25 @@
             src = inputs.sketchybar-app-font-src;
           });
         })
+        (
+          final: prev:
+          prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+            macism = prev.macism.overrideAttrs (old: {
+              version = "4.0.0";
+              src = prev.fetchFromGitHub {
+                owner = "laishulu";
+                repo = "macism";
+                tag = "v4.0.0";
+                hash = "sha256-kxqeaAr9gD43GBrz4pJi9yT3r6zf7IkF8Dcolz4s4eI=";
+              };
+              # nixpkgs carries commit 928f6f55 ("fix-version-check") for 3.0.10,
+              # which is already merged in v4.0.0. Patch InputSourceManager.swift
+              # so non-zh/ja/ko/vi input methods like TaigiKeyboard (`mul`) also
+              # use the TSM-port path.
+              patches = [ ./packages/macism-tsm-input-methods.patch ];
+            });
+          }
+        )
       ];
 
       extraSpecialArgs = {

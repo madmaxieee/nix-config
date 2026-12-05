@@ -1,0 +1,26 @@
+diff --git a/InputSourceManager.swift b/InputSourceManager.swift
+--- a/InputSourceManager.swift
++++ b/InputSourceManager.swift
+@@ -17,6 +17,11 @@ class InputSource: Equatable {
+     }
+ 
+     var isCJKV: Bool {
++        let type = tisInputSource.type
++        if type == (kTISTypeKeyboardInputMode as String) ||
++           type == (kTISTypeKeyboardInputMethodWithoutModes as String) {
++            return true
++        }
+         if let lang = tisInputSource.sourceLanguages.first {
+             return lang == "ko" ||
+                    lang == "ja" ||
+@@ -112,6 +117,10 @@ extension TISInputSource {
+         return getProperty(kTISPropertyInputSourceID) as! String
+     }
+ 
++    var type: String {
++        return getProperty(kTISPropertyInputSourceType) as? String ?? ""
++    }
++
+     var category: String {
+         return getProperty(kTISPropertyInputSourceCategory) as! String
+     }
