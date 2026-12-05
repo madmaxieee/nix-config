@@ -24,4 +24,8 @@ globalThis.PATH = pathParts.join(":");
 hs.window.animationDuration = 0;
 
 const config = require("./config");
+if (config.caps_lock_switches_input_source) {
+  require("./input-source");
+}
+
 console.log("Hammerspoon 2 config loaded");
