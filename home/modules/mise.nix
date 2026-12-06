@@ -28,6 +28,8 @@ rec {
 
   programs.zsh.zsh-abbr.abbreviations = programs.fish.shellAbbrs;
 
+  programs.git.ignores = [ "mise.local.toml" ];
+
   home.activation = {
     mise_setup = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
       run ${lib.getExe mise_setup_script}
