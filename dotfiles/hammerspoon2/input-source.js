@@ -3,6 +3,7 @@ const SHUANGPIN = "com.apple.inputmethod.TCIM.Shuangpin";
 const CJK_SOURCES = new Set([
   SHUANGPIN,
   "com.siansiansu.inputmethod.TaigiKeyboard",
+  "com.nyanako.inputmethod.shanjie.shanjie.zhuyin",
 ]);
 
 const SETTINGS_KEY = "lastCJKInputSource";
