@@ -1,6 +1,6 @@
 ## File Search
 
-- Use `fff` MCP tools for all file search operations instead of default tools
+- Use `fff` MCP tools for all file search operations in the session's bound workspace instead of default tools; use `rg` directly when searching a sibling checkout outside the session root.
 
 ## Commit Convention
 
