@@ -24,7 +24,6 @@
       "obsidian"
       "openlogi"
       "pocket-casts"
-      "raindropio"
       "scoot"
       "spotify"
       "thingsmacsandboxhelper"

@@ -58,7 +58,6 @@
       "obsidian"
       "orbstack"
       "pocket-casts"
-      "raindropio"
       "raycast"
       "responsively"
       "spotify"
