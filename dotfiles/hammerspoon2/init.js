@@ -53,4 +53,6 @@ if (config.caps_lock_switches_input_source) {
   require("./input-source");
 }
 
+require("./bindings");
+
 console.log("Hammerspoon 2 config loaded");

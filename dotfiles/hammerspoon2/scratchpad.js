@@ -93,6 +93,35 @@ function toggleAppScratchpad(appName) {
   });
 }
 
+/** @type {Set<string>} */
+const hideOnCmdWApps = new Set();
+
+/**
+ * Make Cmd+W minimize the app's last window instead of closing it (so the app
+ * keeps working as a scratchpad), and Cmd+Shift+W always close the focused
+ * window.
+ * @param {string} appKey Application name or bundle ID.
+ */
+function hideOnCmdW(appKey) {
+  if (hideOnCmdWApps.has(appKey)) {
+    return;
+  }
+  hideOnCmdWApps.add(appKey);
+
+  const { appBind } = require("./app-watch");
+  appBind(appKey, ["cmd"], "w", (app) => {
+    const windows = app.allWindows;
+    if (windows.length === 1) {
+      hideWindow(app.mainWindow ?? windows[0]);
+    } else {
+      app.focusedWindow?.close();
+    }
+  });
+  appBind(appKey, ["cmd", "shift"], "w", (app) => {
+    app.focusedWindow?.close();
+  });
+}
+
 const KITTY = "net.kovidgoyal.kitty";
 
 /**
@@ -125,6 +154,7 @@ function toggleKittyScratchpad(title, command) {
  * @property {typeof toggleAppScratchpad} toggleAppScratchpad
  * @property {typeof toggleKittyScratchpad} toggleKittyScratchpad
  * @property {typeof hideWindow} hideWindow
+ * @property {typeof hideOnCmdW} hideOnCmdW
  * @property {typeof moveWindowToCurrentWorkspace} moveWindowToCurrentWorkspace
  */
 
@@ -134,5 +164,6 @@ module.exports = {
   toggleAppScratchpad,
   toggleKittyScratchpad,
   hideWindow,
+  hideOnCmdW,
   moveWindowToCurrentWorkspace,
 };

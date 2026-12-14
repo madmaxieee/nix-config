@@ -13,7 +13,6 @@ leader_bind("", "escape", function()
 end)
 
 if config.message_app then
-	scratchpad.hide_on_cmd_w(config.message_app)
 	leader_bind("", "m", function()
 		scratchpad.toggle_app_scratchpad(config.message_app)
 	end)
@@ -26,7 +25,6 @@ if config.ai_app then
 end
 
 if config.todo_app then
-	scratchpad.hide_on_cmd_w(config.todo_app)
 	leader_bind("", "t", function()
 		scratchpad.toggle_app_scratchpad(config.todo_app)
 	end)
@@ -160,25 +158,5 @@ lock_mode:bind({ "shift" }, "space", function()
 	hs.alert("lock mode activated")
 end)
 
--- apply hide_on_cmd_w for all chrome PWAs
-local pwa_bundle_id_prefix = "com.google.Chrome.app."
-
----@param app_name string
----@param event_type any
----@param app hs.application
-PWAAppWatcher = hs.application.watcher.new(function(app_name, event_type, app)
-	if event_type == hs.application.watcher.launching then
-		if app:bundleID():sub(1, #pwa_bundle_id_prefix) == pwa_bundle_id_prefix and app:name() ~= "Cider V" then
-			scratchpad.hide_on_cmd_w(app_name)
-		end
-	end
-end)
-PWAAppWatcher:start()
-
--- app specific bindings:
-local app_bind = require("app_watch").app_bind
-
-app_bind("Google Chrome", { "cmd" }, "s", function(app)
-	-- expand/collapse vertical tab bar
-	hs.eventtap.keyStroke({ "cmd", "shift" }, "l", 0, app)
-end)
+-- hide_on_cmd_w (message/todo apps, Chrome PWAs) and the Google Chrome Cmd+S
+-- binding migrated to Hammerspoon 2 (dotfiles/hammerspoon2/bindings.js)
