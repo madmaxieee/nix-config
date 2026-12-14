@@ -17,9 +17,36 @@ rec {
 
   programs.mise.enableFishIntegration = false;
   programs.fish.interactiveShellInit = ''
-    if ! string match -q "/google/src/cloud/*" "$PWD"
-      ${lib.getExe pkgs.mise} activate fish | source
+    # Run activate outside CitC: mise walks CWD ancestors even for --no-hook-env
+    if string match -q "/google/src/cloud*" "$PWD"
+      sh -c 'cd "$HOME" && exec "$@"' _ ${lib.getExe pkgs.mise} activate fish --no-hook-env | source
+    else
+      ${lib.getExe pkgs.mise} activate fish --no-hook-env | source
     end
+
+    function __mise_env_eval --description 'Update mise environment when changing directories'
+      string match -q "/google/src/cloud*" "$PWD"; and return
+      ${lib.getExe pkgs.mise} hook-env --shell-pid $fish_pid -s fish $argv | source
+    end
+
+    function __mise_cd_hook --on-variable PWD --description 'Update mise environment when changing directories'
+      __mise_env_eval
+    end
+
+    function __mise_env_eval_on_prompt --on-event fish_prompt --description 'Update mise environment when changing directories'
+      if set -q __mise_skip_first_prompt_pwd
+        set -l activate_pwd "$__mise_skip_first_prompt_pwd"
+        set -e __mise_skip_first_prompt_pwd
+        if test "$PWD" = "$activate_pwd"
+          return
+        end
+      end
+
+      __mise_env_eval
+    end
+
+    __mise_env_eval --force
+    set -g __mise_skip_first_prompt_pwd "$PWD"
   '';
 
   programs.fish.shellAbbrs = {

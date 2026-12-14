@@ -7,6 +7,12 @@ in
   home.username = "maxcchuang";
   home.homeDirectory = "/usr/local/google/home/maxcchuang";
 
+  # Prevent mise from walking up to /google/src/cloud/<user>/mise, which looks
+  # like a CitC client name and triggers slow remote srcfsd lookups.
+  home.sessionVariables = {
+    MISE_CEILING_PATHS = "/google/src/cloud/${config.home.username}";
+  };
+
   home.packages = with pkgs; [
     # for terminfo
     ghostty
