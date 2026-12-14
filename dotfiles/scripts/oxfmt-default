@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Format stdin with oxfmt, falling back to a global default config when the
+# project has no oxfmt config of its own. Mirrors conform.nvim's oxfmt setup.
+#
+# Usage: oxfmt-default <path> < input > output
+set -euo pipefail
+
+path=$1
+default_config="${XDG_CONFIG_HOME:-$HOME/.config}/oxfmt/oxfmtrc.json"
+config_names=(.oxfmtrc.json .oxfmtrc.jsonc oxfmt.config.ts vite.config.ts vite.config.js)
+
+dir=$(cd "$(dirname "$path")" && pwd)
+while :; do
+  for name in "${config_names[@]}"; do
+    if [[ -e $dir/$name ]]; then
+      exec oxfmt --stdin-filepath="$path"
+    fi
+  done
+  [[ $dir == / ]] && break
+  dir=$(dirname "$dir")
+done
+
+if [[ -e $default_config ]]; then
+  exec oxfmt -c "$default_config" --stdin-filepath="$path"
+fi
+exec oxfmt --stdin-filepath="$path"

@@ -39,6 +39,7 @@ in
     (linkScript "mkbash")
     (linkScript "nr")
     (linkScript "ns")
+    (linkScript "oxfmt-default")
     (linkScript "peek")
     (linkScript "t3-jj-worktree")
     (linkScript "vipe")

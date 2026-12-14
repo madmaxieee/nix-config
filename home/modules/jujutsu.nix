@@ -18,9 +18,12 @@ rec {
       # fix tools
       keep-sorted
       nixfmt
+      oxfmt
+      prettierd
       ruff
       shfmt
       stylua
+      taplo
 
       # other tools
       lazyjj
@@ -29,6 +32,8 @@ rec {
   xdg.configFile = {
     "jj/config.toml".source = linkDotfile "jujutsu/config.toml";
     "jj/conf.d".source = linkDotfile "jujutsu/conf.d";
+    # default oxfmt config for projects without one, used by jj fix and conform.nvim
+    "oxfmt/oxfmtrc.json".source = linkDotfile "oxfmt/oxfmtrc.json";
   };
 
   programs.fish.shellAbbrs = {

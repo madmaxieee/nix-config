@@ -1,5 +1,8 @@
 #:schema https://docs.jj-vcs.dev/latest/config-schema.json
 
+# Tools with `enabled = false` are opt-in per project, e.g.
+#   jj config set --repo fix.tools.oxfmt.enabled true
+# oxfmt skips markdown (rumdl) and toml (taplo) to match conform.nvim.
 # keep-sorted start group_start_regex=['^\[fix\.tools\.'] newline_separated=yes
 [fix.tools.gofmt]
 command = ["gofmt"]
@@ -12,6 +15,20 @@ patterns = ["glob:'**/*'"]
 [fix.tools.nixfmt]
 command = ["nixfmt", "-"]
 patterns = ["glob:'**/*.nix'"]
+
+[fix.tools.oxfmt]
+command = ["oxfmt-default", "$path"]
+enabled = false
+patterns = [
+  "glob:'**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts}'",
+  "glob:'**/*.{json,jsonc,json5}'",
+  "glob:'**/*.{css,scss,less,html,vue,graphql,yaml,yml}'",
+]
+
+[fix.tools.prettierd]
+command = ["prettierd", "$path"]
+enabled = false
+patterns = ["glob:'**/*.{js,jsx,mjs,cjs}'"]
 
 [fix.tools.ruff-format]
 command = ["ruff", "format", "--stdin-filename=$path", "-"]
@@ -28,6 +45,10 @@ patterns = ["glob:'**/*.sh'"]
 [fix.tools.stylua]
 command = ["stylua", "-"]
 patterns = ["glob:'**/*.lua'"]
+
+[fix.tools.taplo]
+command = ["taplo", "fmt", "--stdin-filepath=$path", "-"]
+patterns = ["glob:'**/*.toml'"]
 # keep-sorted end
 
 # default to off on work machine
@@ -42,4 +63,5 @@ ruff-format = { enabled = false }
 rustfmt = { enabled = false }
 shfmt = { enabled = false }
 stylua = { enabled = false }
+taplo = { enabled = false }
 # keep-sorted end
