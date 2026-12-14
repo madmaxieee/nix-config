@@ -1,19 +1,7 @@
 // Scratchpad windows: toggle a window between "focused on the current
 // AeroSpace workspace" and "minimized", launching it first if needed.
 
-/** @param {string} s */
-function shellQuote(s) {
-  return `'${String(s).replace(/'/g, `'\\''`)}'`;
-}
-
-/**
- * Run a shell command with Hammerspoon 2's PATH (Nix profile, Homebrew, ...).
- * @param {string} command
- */
-function shell(command) {
-  const path = globalThis.PATH || hs.appinfo.environment.PATH || "";
-  return hs.task.shell(`PATH=${shellQuote(path)} ${command}`);
-}
+const { shell, shellQuote, findApp, launchOrFocusApp } = require("./util");
 
 /** @param {HSWindow} win */
 async function moveWindowToCurrentWorkspace(win) {
@@ -66,29 +54,9 @@ async function toggleScratchpad(opts) {
  * @param {string} appName Application name or bundle ID (contains a ".").
  */
 function toggleAppScratchpad(appName) {
-  const isBundleID = appName.includes(".");
   return toggleScratchpad({
-    findWindow: () => {
-      const app = isBundleID
-        ? hs.application.matchingBundleID(appName)
-        : hs.application.matchingName(appName);
-      return app?.mainWindow ?? null;
-    },
-    launch: async () => {
-      if (isBundleID) {
-        const ok = await hs.application.launchOrFocus(appName);
-        if (!ok) {
-          console.error(`scratchpad: failed to launch ${appName}`);
-        }
-      } else {
-        // hs.application.launchOrFocus only accepts bundle IDs.
-        await shell(`open -a ${shellQuote(appName)}`).catch((error) => {
-          console.error(
-            `scratchpad: failed to launch ${appName}: ${error.message}`,
-          );
-        });
-      }
-    },
+    findWindow: () => findApp(appName)?.mainWindow ?? null,
+    launch: () => launchOrFocusApp(appName),
     hide: hideWindow,
   });
 }

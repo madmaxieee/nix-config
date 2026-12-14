@@ -28,6 +28,7 @@ const windowResize = require("./window-resize");
 globalThis.TryResizeWindow = windowResize.tryResizeWindow;
 globalThis.TryResizeScriptKitty = windowResize.tryResizeScriptKitty;
 globalThis.TryResizeScratchPad = windowResize.tryResizeScratchPad;
+globalThis.TryCenterWindow = windowResize.tryCenterWindow;
 
 // Exposed globally so SketchyBar's media widget can call them via `hs2 --no-prompt`.
 const media = require("./media");
@@ -37,6 +38,14 @@ globalThis.MediaPreviousTrack = media.previousTrack;
 globalThis.MediaToggleApp = media.toggleApp;
 
 const scratchpad = require("./scratchpad");
+
+// Convenience globals for `hs2` / the console.
+globalThis.ToggleAppScratchpad = scratchpad.toggleAppScratchpad;
+globalThis.ToggleAppFocus = require("./focus").toggleAppFocus;
+/** @param {string} hint Application name */
+globalThis.BundleId = (hint) =>
+  hs.application.matchingName(hint)?.bundleID ?? null;
+
 hs.hotkey.bind(["cmd"], ".", () => {
   scratchpad
     .toggleKittyScratchpad(

@@ -16,9 +16,11 @@ hs.application.enableSpotlightForNameSearches(true)
 
 hs.window.animationDuration = 0
 
-require("wm")
-require("bindings")
-require("globals")
+-- Leader mode, lock mode, WM bindings and globals migrated to Hammerspoon 2
+-- (dotfiles/hammerspoon2/{leader-mode,aerospace,bindings,focus,init}.js)
+-- require("wm")
+-- require("bindings")
+-- require("globals")
 
 -- Migrated to Hammerspoon 2 (dotfiles/hammerspoon2/input-source.js)
 -- if require("my_config").caps_lock_switches_input_source then
