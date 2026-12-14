@@ -12,7 +12,6 @@ exec-on-workspace-change = [
 
 on-focus-changed = [
     'exec-and-forget ~/.config/sketchybar/wm_items/aerospace_update_current_space_apps.sh',
-    # 'exec-and-forget ~/.config/aerospace/center_floating_window.lua $AEROSPACE_WINDOW_ID',
 ]
 
 on-focused-monitor-changed = [
@@ -20,9 +19,7 @@ on-focused-monitor-changed = [
 ]
 
 # TODO: add mode indicator and update it here
-on-mode-changed = [
-    # '''exec-and-forget hs -c "hs.alert('$(aerospace list-modes --current) mode')"''',
-]
+on-mode-changed = []
 
 start-at-login = true
 
@@ -198,7 +195,7 @@ if.app-id = 'net.kovidgoyal.kitty'
 if.window-title-regex-substring = '^script kitty$'
 run = [
     'layout floating',
-    'exec-and-forget hs -c "TryResizeScriptKitty($AEROSPACE_WINDOW_ID)"',
+    'exec-and-forget echo "TryResizeScriptKitty($AEROSPACE_WINDOW_ID)" | hs2 --no-prompt',
 ]
 
 [[on-window-detected]]
@@ -206,7 +203,7 @@ if.app-id = 'net.kovidgoyal.kitty'
 if.window-title-regex-substring = '^(scratch pad|obsidian)$'
 run = [
     'layout floating',
-    'exec-and-forget hs -c "TryResizeScratchPad($AEROSPACE_WINDOW_ID)"',
+    'exec-and-forget echo "TryResizeScratchPad($AEROSPACE_WINDOW_ID)" | hs2 --no-prompt',
 ]
 
 [[on-window-detected]]

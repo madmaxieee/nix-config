@@ -23,6 +23,12 @@ globalThis.PATH = pathParts.join(":");
 
 hs.window.animationDuration = 0;
 
+// Exposed globally so AeroSpace hooks can call them via `hs2 --no-prompt`.
+const windowResize = require("./window-resize");
+globalThis.TryResizeWindow = windowResize.tryResizeWindow;
+globalThis.TryResizeScriptKitty = windowResize.tryResizeScriptKitty;
+globalThis.TryResizeScratchPad = windowResize.tryResizeScratchPad;
+
 const config = require("./config");
 if (config.caps_lock_switches_input_source) {
   require("./input-source");
