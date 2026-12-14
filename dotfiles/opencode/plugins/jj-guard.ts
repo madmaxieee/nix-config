@@ -1,4 +1,4 @@
-import type {Plugin} from '@opencode-ai/plugin';
+import type { Plugin } from "@opencode-ai/plugin";
 
 // JJ-Guard OpenCode plugin — blocks git commands in jj repositories.
 // Throws an error with guidance so the agent sees the message and
@@ -7,24 +7,24 @@ import type {Plugin} from '@opencode-ai/plugin';
 // Also injects a system prompt line so the agent proactively uses jj.
 
 const JJ_SYSTEM_LINE = [
-  'IMPORTANT: This repository uses Jujutsu (jj) for version control, NOT git.',
-  'Use `jj` commands: `jj status`, `jj diff`, `jj log`, `jj new`, `jj edit`, `jj describe`, etc.',
-  'Do NOT run `git` commands unless the user explicitly approves it, except `git submodule` (allowed with a warning because Jujutsu does not natively manage Git submodules).',
-].join(' ');
+  "IMPORTANT: This repository uses Jujutsu (jj) for version control, NOT git.",
+  "Use `jj` commands: `jj status`, `jj diff`, `jj log`, `jj new`, `jj edit`, `jj describe`, etc.",
+  "Do NOT run `git` commands unless the user explicitly approves it, except `git submodule` (allowed with a warning because Jujutsu does not natively manage Git submodules).",
+].join(" ");
 
 // Direct 1:1 equivalents — same concept, just different command name.
 const JJ_EQUIVALENTS: Record<string, string> = {
-  bisect: 'jj bisect',
-  blame: 'jj file annotate <file>',
-  describe: 'jj describe [revision]',
-  diff: 'jj diff',
-  fetch: 'jj git fetch',
-  push: 'jj git push',
-  rebase: 'jj rebase -s <source> -d <destination>',
-  remote: 'jj git remote',
-  restore: 'jj restore',
-  show: 'jj show',
-  status: 'jj status',
+  bisect: "jj bisect",
+  blame: "jj file annotate <file>",
+  describe: "jj describe [revision]",
+  diff: "jj diff",
+  fetch: "jj git fetch",
+  push: "jj git push",
+  rebase: "jj rebase -s <source> -d <destination>",
+  remote: "jj git remote",
+  restore: "jj restore",
+  show: "jj show",
+  status: "jj status",
 };
 
 // Git-specific constructs — jj has a different model entirely.
@@ -128,63 +128,65 @@ const JJ_HELP: Record<string, string> = {
 // Git plumbing/low-level operations with no jj equivalent.
 // These require user approval to run.
 const GIT_SPECIFIC_OPS = [
-  'archive',
-  'bundle',
-  'cat-file',
-  'filter-branch',
-  'fsck',
-  'hash-object',
-  'instaweb',
-  'ls-tree',
-  'merge-base',
-  'pack-objects',
-  'reflog',
-  'rev-list',
-  'rev-parse',
-  'unpack-objects',
-  'update-ref',
+  "archive",
+  "bundle",
+  "cat-file",
+  "filter-branch",
+  "fsck",
+  "hash-object",
+  "instaweb",
+  "ls-tree",
+  "merge-base",
+  "pack-objects",
+  "reflog",
+  "rev-list",
+  "rev-parse",
+  "unpack-objects",
+  "update-ref",
 ];
 
 const SUBMODULE_WARNING =
-  'JJ-GUARD WARNING: Allowing `git submodule` in this jj repository because Jujutsu does not natively manage Git submodules. Submodule checkout/state changes may not be tracked directly by jj; continue using jj for all other version-control operations.';
+  "JJ-GUARD WARNING: Allowing `git submodule` in this jj repository because Jujutsu does not natively manage Git submodules. Submodule checkout/state changes may not be tracked directly by jj; continue using jj for all other version-control operations.";
 
 const SEGMENT_SPLIT = /\s*(?:&&|\|\||[;|])\s*/;
 const ENV_ASSIGNMENT = /^[A-Za-z_][A-Za-z_0-9]*=/;
 const GIT_VALUE_FLAGS = new Set([
-  '-C',
-  '-c',
-  '--work-tree',
-  '--git-dir',
-  '--config-env',
-  '--namespace',
-  '--exec-path',
+  "-C",
+  "-c",
+  "--work-tree",
+  "--git-dir",
+  "--config-env",
+  "--namespace",
+  "--exec-path",
 ]);
 
-function parseGitSegment(segment: string): {gitCmd: string; segParts: string[]} | null {
+function parseGitSegment(
+  segment: string,
+): { gitCmd: string; segParts: string[] } | null {
   const parts = segment.split(/\s+/).filter(Boolean);
   while (parts.length > 0 && ENV_ASSIGNMENT.test(parts[0])) {
     parts.shift();
   }
   if (parts.length === 0) return null;
-  const bin = parts[0].split('/').pop();
-  if (bin !== 'git') return null;
+  const bin = parts[0].split("/").pop();
+  if (bin !== "git") return null;
 
   let i = 1;
   while (i < parts.length) {
     const arg = parts[i];
     if (GIT_VALUE_FLAGS.has(arg) && i + 1 < parts.length) {
       i += 2;
-    } else if (arg.startsWith('-')) {
+    } else if (arg.startsWith("-")) {
       i += 1;
     } else {
-      return {gitCmd: arg, segParts: parts};
+      return { gitCmd: arg, segParts: parts };
     }
   }
-  return {gitCmd: '', segParts: parts};
+  return { gitCmd: "", segParts: parts };
 }
 
 function inspectCommandSegments(command: string): {
-  blocked: {gitCmd: string; segParts: string[]} | null;
+  blocked: { gitCmd: string; segParts: string[] } | null;
   hasSubmodule: boolean;
 } {
   const segments = command
@@ -197,24 +199,24 @@ function inspectCommandSegments(command: string): {
   for (const segment of segments) {
     const parsed = parseGitSegment(segment);
     if (!parsed) continue;
-    if (parsed.gitCmd === 'submodule') {
+    if (parsed.gitCmd === "submodule") {
       hasSubmodule = true;
       continue;
     }
-    return {blocked: parsed, hasSubmodule};
+    return { blocked: parsed, hasSubmodule };
   }
-  return {blocked: null, hasSubmodule};
+  return { blocked: null, hasSubmodule };
 }
 
-export const JjGuardPlugin: Plugin = async ({$, client}) => {
+export const JjGuardPlugin: Plugin = async ({ $, client }) => {
   try {
     await $`jj root`.quiet();
   } catch {
     await client.app.log({
       body: {
-        service: 'jj-guard',
-        level: 'info',
-        message: 'Not in a jj repository — plugin disabled',
+        service: "jj-guard",
+        level: "info",
+        message: "Not in a jj repository — plugin disabled",
       },
     });
     return {};
@@ -223,23 +225,23 @@ export const JjGuardPlugin: Plugin = async ({$, client}) => {
   const submoduleCalls = new Set<string>();
 
   return {
-    'experimental.chat.system.transform': async (_input, output) => {
+    "experimental.chat.system.transform": async (_input, output) => {
       if (!output.system.includes(JJ_SYSTEM_LINE)) {
         output.system.push(JJ_SYSTEM_LINE);
       }
     },
-    'tool.execute.before': async (input, output) => {
-      const tool = String(input?.tool ?? '').toLowerCase();
-      if (tool !== 'bash' && tool !== 'shell') return;
+    "tool.execute.before": async (input, output) => {
+      const tool = String(input?.tool ?? "").toLowerCase();
+      if (tool !== "bash" && tool !== "shell") return;
 
       const args = output?.args;
-      if (!args || typeof args !== 'object') return;
+      if (!args || typeof args !== "object") return;
 
       const command = (args as Record<string, unknown>).command;
-      if (typeof command !== 'string' || !command) return;
+      if (typeof command !== "string" || !command) return;
 
       const trimmed = command.trim();
-      const {blocked, hasSubmodule} = inspectCommandSegments(trimmed);
+      const { blocked, hasSubmodule } = inspectCommandSegments(trimmed);
 
       if (!blocked) {
         if (hasSubmodule) {
@@ -247,8 +249,8 @@ export const JjGuardPlugin: Plugin = async ({$, client}) => {
           await client.app
             .log({
               body: {
-                service: 'jj-guard',
-                level: 'warn',
+                service: "jj-guard",
+                level: "warn",
                 message: SUBMODULE_WARNING,
               },
             })
@@ -257,7 +259,7 @@ export const JjGuardPlugin: Plugin = async ({$, client}) => {
         return;
       }
 
-      const {gitCmd, segParts} = blocked;
+      const { gitCmd, segParts } = blocked;
 
       // Git-specific operations — ask agent to request user approval
       if (GIT_SPECIFIC_OPS.includes(gitCmd)) {
@@ -269,8 +271,8 @@ If the user approves, they can run it with: JJ_GUARD_BYPASS=1 ${trimmed}`);
 
       // config --global/--system
       if (
-        gitCmd === 'config' &&
-        (segParts.includes('--global') || segParts.includes('--system'))
+        gitCmd === "config" &&
+        (segParts.includes("--global") || segParts.includes("--system"))
       ) {
         throw new Error(`JJ-GUARD: Global/system git config is outside the jj repository scope.
 This requires user approval. Ask the user before proceeding.
@@ -304,17 +306,19 @@ If this is a git-specific operation with no jj equivalent, ask the user for appr
 
 If the user approves, they can run it with: JJ_GUARD_BYPASS=1 ${trimmed}`);
     },
-    'tool.execute.after': async (input, output) => {
-      const tool = String(input?.tool ?? '').toLowerCase();
-      if (tool !== 'bash' && tool !== 'shell') return;
+    "tool.execute.after": async (input, output) => {
+      const tool = String(input?.tool ?? "").toLowerCase();
+      if (tool !== "bash" && tool !== "shell") return;
 
-      const tracked = input?.callID ? submoduleCalls.delete(input.callID) : false;
+      const tracked = input?.callID
+        ? submoduleCalls.delete(input.callID)
+        : false;
       const command =
-        input?.args && typeof input.args === 'object'
+        input?.args && typeof input.args === "object"
           ? (input.args as Record<string, unknown>).command
           : undefined;
       const matched =
-        typeof command === 'string' && command
+        typeof command === "string" && command
           ? (() => {
               const res = inspectCommandSegments(command);
               return !res.blocked && res.hasSubmodule;

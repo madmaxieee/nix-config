@@ -45,7 +45,11 @@ state = "blocked"
 priority = 280
 region = "bottom_non_empty_lines(8)"
 visible_blocker = true
-contains = ["do you trust the contents of this project?", "yes, i trust this folder", "enter confirm"]
+contains = [
+  "do you trust the contents of this project?",
+  "yes, i trust this folder",
+  "enter confirm",
+]
 
 # Pre-1.1.28 permission dialog.
 [[rules]]
@@ -56,8 +60,13 @@ region = "whole_recent"
 visible_blocker = true
 contains = ["requesting permission for:"]
 any = [
-  { contains = ["do you want to proceed?"] },
-  { contains = ["tab amend", "edit command"] },
+  { contains = [
+    "do you want to proceed?",
+  ] },
+  { contains = [
+    "tab amend",
+    "edit command",
+  ] },
 ]
 
 [[rules]]

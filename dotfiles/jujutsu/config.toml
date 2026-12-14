@@ -16,7 +16,13 @@ bookmark_lines = 'bookmarks.map(|b| b.name() ++ "\n").join("")'
 
 [aliases]
 # keep-sorted start block=yes
-bms = ["util", "exec", "--", "bash", "-c", '''
+bms = [
+  "util",
+  "exec",
+  "--",
+  "bash",
+  "-c",
+  '''
   args=(log --no-graph -T bookmark_lines)
   if [[ -n ${JJ_WORKSPACE_ROOT:-} ]]; then
     args=(-R "$JJ_WORKSPACE_ROOT" "${args[@]}")
@@ -46,7 +52,9 @@ bms = ["util", "exec", "--", "bash", "-c", '''
     esac
   done
   exec jj "${args[@]}"
-''', ""]
+''',
+  "",
+]
 d = ["diff"]
 dd = ["util", "exec", "--", "hunk", "diff"]
 e = ["edit"]
