@@ -84,7 +84,7 @@ def current_user() -> str:
 def setup_path() -> None:
     # Rex supplies REX_BIN_DIR, but the login shell used for this pane can
     # replace PATH before Python starts. Match the Nix/Homebrew bins used by
-    # the Hammerspoon config (macOS) and standalone home-manager (Linux),
+    # the Hammerspoon 2 config (macOS) and standalone home-manager (Linux),
     # keeping Rex's own CLI first.
     prefixes = [
         os.environ.get("REX_BIN_DIR"),

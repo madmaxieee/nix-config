@@ -16,8 +16,6 @@
       "alfred"
       "espanso"
       "ghostty"
-      "hammerspoon"
-      "hammerspoon/tap/hammerspoon2"
       "iina"
       "kitty"
       "meetingbar"

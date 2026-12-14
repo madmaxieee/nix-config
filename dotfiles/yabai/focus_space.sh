@@ -9,8 +9,8 @@ yabai -m query --spaces has-focus --space "$SPACE_SEL" | jq -e '."has-focus"' &&
 ~/.config/yabai/focus_window_in_space.sh "$SPACE_SEL" && exit
 
 # the previous command would fail with sip enabled
-# if that's the case use hammerspoon to focus space instead
-if [ -f /opt/homebrew/bin/hs ]; then
+# if that's the case use hammerspoon 2 to focus space instead
+if [ -x /opt/homebrew/bin/hs2 ]; then
     SPACE_ID=$(yabai -m query --spaces --space "$SPACE_SEL" | jq '.id')
-    /opt/homebrew/bin/hs -c "hs.spaces.gotoSpace($SPACE_ID)" >/dev/null 2>&1
+    echo "hs.screen.spaceForID($SPACE_ID)?.goto()" | /opt/homebrew/bin/hs2 --no-prompt >/dev/null 2>&1
 fi

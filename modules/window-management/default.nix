@@ -36,7 +36,7 @@ in
     ];
   };
 
-  homebrew.casks = [ "hammerspoon" ];
+  homebrew.casks = [ "hammerspoon/tap/hammerspoon2" ];
 
   fonts.packages = [
     pkgs.nerd-fonts.jetbrains-mono

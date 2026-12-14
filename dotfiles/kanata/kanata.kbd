@@ -49,7 +49,7 @@
   k (tap-hold $quick-tap $tapping-term k ralt)
   l (tap-hold $quick-tap $tapping-term l rctl)
 
-  ;; Hammerspoon uses F20 to toggle ABC and the last CJK input source.
+  ;; Hammerspoon 2 uses F20 to toggle ABC and the last CJK input source.
   ;; Shift+Caps Lock toggles uppercase.
   cap (fork f20 caps (lsft rsft))
 

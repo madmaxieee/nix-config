@@ -3,7 +3,7 @@
 PATH="/run/current-system/sw/bin:$PATH"
 PATH="/opt/homebrew/bin:$PATH"
 
-# using hammerspoon here because sometimes aerospace list-windows returns the wrong focused window
+# using hammerspoon 2 here because sometimes aerospace list-windows returns the wrong focused window
 focused_win_id="$(echo 'hs.window.focusedWindow()?.id' | hs2 --no-prompt)"
 current_space_win_ids="$(aerospace list-windows --workspace focused --format '%{window-id}')"
 
