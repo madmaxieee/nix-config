@@ -29,6 +29,13 @@ globalThis.TryResizeWindow = windowResize.tryResizeWindow;
 globalThis.TryResizeScriptKitty = windowResize.tryResizeScriptKitty;
 globalThis.TryResizeScratchPad = windowResize.tryResizeScratchPad;
 
+// Exposed globally so SketchyBar's media widget can call them via `hs2 --no-prompt`.
+const media = require("./media");
+globalThis.MediaPlayPause = media.playPause;
+globalThis.MediaNextTrack = media.nextTrack;
+globalThis.MediaPreviousTrack = media.previousTrack;
+globalThis.MediaToggleApp = media.toggleApp;
+
 const config = require("./config");
 if (config.caps_lock_switches_input_source) {
   require("./input-source");
