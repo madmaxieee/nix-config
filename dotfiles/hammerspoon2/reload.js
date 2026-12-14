@@ -36,4 +36,11 @@ function stop() {
   }
 }
 
+/**
+ * @typedef {Object} Reload
+ * @property {typeof start} start
+ * @property {typeof stop} stop
+ */
+
+/** @type {Reload} */
 module.exports = { start, stop };

@@ -119,6 +119,16 @@ function toggleKittyScratchpad(title, command) {
   });
 }
 
+/**
+ * @typedef {Object} Scratchpad
+ * @property {typeof toggleScratchpad} toggleScratchpad
+ * @property {typeof toggleAppScratchpad} toggleAppScratchpad
+ * @property {typeof toggleKittyScratchpad} toggleKittyScratchpad
+ * @property {typeof hideWindow} hideWindow
+ * @property {typeof moveWindowToCurrentWorkspace} moveWindowToCurrentWorkspace
+ */
+
+/** @type {Scratchpad} */
 module.exports = {
   toggleScratchpad,
   toggleAppScratchpad,

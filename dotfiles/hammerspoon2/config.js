@@ -1,3 +1,15 @@
+/**
+ * Empty-string overrides from extra_config are normalized to null.
+ * @typedef {Object} Config
+ * @property {string | null} ai_app
+ * @property {string | null} browser
+ * @property {boolean} caps_lock_switches_input_source
+ * @property {string | null} message_app
+ * @property {string | null} terminal_app
+ * @property {string | null} todo_app
+ */
+
+/** @type {Config} */
 const config = {
   ai_app: "ChatGPT",
   browser: "Helium",

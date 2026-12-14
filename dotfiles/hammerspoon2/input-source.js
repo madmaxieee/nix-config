@@ -109,6 +109,15 @@ function toggle() {
 // Kanata sends F20 from the built-in Caps Lock key.
 const hotkey = hs.hotkey.bind([], "f20", toggle);
 
+/**
+ * @typedef {Object} InputSource
+ * @property {typeof hotkey} hotkey
+ * @property {typeof toggle} toggle
+ * @property {typeof rememberInputSource} rememberInputSource
+ * @property {typeof selectInputSource} selectInputSource
+ */
+
+/** @type {InputSource} */
 module.exports = {
   hotkey,
   toggle,

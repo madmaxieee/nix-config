@@ -82,4 +82,13 @@ function toggleApp(bundleID) {
   }
 }
 
+/**
+ * @typedef {Object} Media
+ * @property {typeof playPause} playPause
+ * @property {typeof nextTrack} nextTrack
+ * @property {typeof previousTrack} previousTrack
+ * @property {typeof toggleApp} toggleApp
+ */
+
+/** @type {Media} */
 module.exports = { playPause, nextTrack, previousTrack, toggleApp };

@@ -1,0 +1,17 @@
+{
+  // Editor-only: gives tsc/ts LSP the official Hammerspoon 2 types,
+  // which ship inside the app bundle and track the installed version.
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023"],
+    "module": "commonjs",
+    "allowJs": true,
+    "checkJs": false,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": [
+    "*.js",
+    "/Applications/Hammerspoon 2.app/Contents/Resources/hammerspoon.d.ts"
+  ]
+}

@@ -58,6 +58,14 @@ function tryResizeScratchPad(winId) {
   );
 }
 
+/**
+ * @typedef {Object} WindowResize
+ * @property {typeof tryResizeWindow} tryResizeWindow
+ * @property {typeof tryResizeScriptKitty} tryResizeScriptKitty
+ * @property {typeof tryResizeScratchPad} tryResizeScratchPad
+ */
+
+/** @type {WindowResize} */
 module.exports = {
   tryResizeWindow,
   tryResizeScriptKitty,
