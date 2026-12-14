@@ -36,6 +36,18 @@ globalThis.MediaNextTrack = media.nextTrack;
 globalThis.MediaPreviousTrack = media.previousTrack;
 globalThis.MediaToggleApp = media.toggleApp;
 
+const scratchpad = require("./scratchpad");
+hs.hotkey.bind(["cmd"], ".", () => {
+  scratchpad
+    .toggleKittyScratchpad(
+      "scratch pad",
+      "nvim +startinsert /tmp/scratch-pad.md",
+    )
+    .catch((error) =>
+      console.error(`Cmd+. scratchpad: ${error?.stack || error}`),
+    );
+});
+
 const config = require("./config");
 if (config.caps_lock_switches_input_source) {
   require("./input-source");
