@@ -185,3 +185,7 @@ appBind("Google Chrome", ["cmd"], "s", (app) => {
   // expand/collapse vertical tab bar
   hs.eventtap.keyStroke(["cmd", "shift"], "l", app);
 });
+
+appBind("Ardia", ["cmd"], "s", (app) => {
+  hs.eventtap.keyStroke(["cmd", "shift"], "f", app);
+});
