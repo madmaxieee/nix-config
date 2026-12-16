@@ -10,6 +10,7 @@
       "mole"
       # dependency of the gcloud-cli cask, keeps cleanup from removing it
       "python@3.14"
+      "swiftly"
       "tailscale"
       "xcodesorg/made/xcodes"
       # keep-sorted end
