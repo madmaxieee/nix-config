@@ -135,6 +135,16 @@
         (
           final: prev:
           prev.lib.optionalAttrs prev.stdenv.hostPlatform.isDarwin {
+            # Fork releases with focus/workspace-bounce fixes (madmaxieee/AeroSpace#4, #6, #7).
+            aerospace = prev.aerospace.overrideAttrs (
+              finalAttrs: _: {
+                version = "0.22.2-Beta-fork.2";
+                src = prev.fetchzip {
+                  url = "https://github.com/madmaxieee/AeroSpace/releases/download/v${finalAttrs.version}/AeroSpace-v${finalAttrs.version}.zip";
+                  hash = "sha256-miGPjObj59MImql9WDVpBIeUz1bvVuW6RhN77bFvLr8=";
+                };
+              }
+            );
             macism = prev.macism.overrideAttrs (old: {
               version = "4.0.0";
               src = prev.fetchFromGitHub {
