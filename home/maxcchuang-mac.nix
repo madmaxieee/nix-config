@@ -2,6 +2,26 @@
 
 let
   linkDotfile = config.lib.custom.linkDotfile;
+
+  # Forward a stable agent socket instead of $SSH_AUTH_SOCK. A persistent
+  # ControlMaster keeps forwarding whatever $SSH_AUTH_SOCK it was started
+  # with; in Rex that is a per-pane symlink that disappears when the pane
+  # closes, silently breaking agent forwarding (and remote gcert) for every
+  # later mux session. The symlink is refreshed lazily on every *.c ssh
+  # invocation (Match final exec runs before ForwardAgent is stat()ed and
+  # before the mux master is contacted or spawned), so it follows the agent
+  # the user is actually using instead of racing launchd at boot.
+  stableAgentSock = "~/.ssh/agent.sock";
+  refreshAgentSock = pkgs.writeScript "refresh-ssh-agent-sock" ''
+    #!/bin/sh
+    s="$SSH_AUTH_SOCK"
+    case "$s" in
+      */rex/agent/*) s=$(/usr/bin/readlink -f "$s" 2>/dev/null) ;;
+    esac
+    [ -S "$s" ] || s=$(/bin/launchctl getenv SSH_AUTH_SOCK 2>/dev/null)
+    [ -S "$s" ] && /bin/ln -snf "$s" "$HOME/.ssh/agent.sock"
+    exit 0
+  '';
 in
 {
   home.username = "maxcchuang";
@@ -36,7 +56,7 @@ in
       };
       "*.c" = {
         hostname = "%h.googlers.com";
-        forwardAgent = true;
+        forwardAgent = stableAgentSock;
         # for remote sesh service
         LocalForward = [
           {
@@ -59,6 +79,11 @@ in
         hostname = "maxcchuang.c.googlers.com";
         forwardAgent = true;
         proxyCommand = "corp-ssh-helper -relay=sup-ssh-relay.corp.google.com --proxy-mode=grue -dst_username=%r %h %p";
+      };
+      # Exec-only block with no directives: it exists solely for the side
+      # effect of refreshing agent.sock (see refreshAgentSock above).
+      "refresh agent sock" = {
+        header = ''Match originalhost *.c final exec "${refreshAgentSock}"'';
       };
       "auto gcert" = {
         match = ''host *.c.googlers.com exec  "find /var/run/ccache/sso-$USER/cookie ~/.sso/cookie -mmin -1200 2>/dev/null | grep -q . && gcertstatus --check_remaining=1h --nocheck_loas2 --quiet || gcert --noloas2"'';
