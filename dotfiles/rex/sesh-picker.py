@@ -17,6 +17,7 @@ import subprocess
 import sys
 from dataclasses import dataclass
 from enum import StrEnum
+from functools import cache
 from pathlib import Path
 
 import citc
@@ -103,6 +104,22 @@ def run_command(argv: list[str]) -> str:
     return subprocess.run(argv, text=True, capture_output=True, check=True).stdout
 
 
+@cache
+def current_session_id() -> str | None:
+    # Rex 1.0.2+ stopped exporting REX_SESSION in terminal panes and resolves
+    # the session from REX_BLOCK instead.
+    if session_id := os.environ.get("REX_SESSION"):
+        return session_id
+    if not os.environ.get("REX_BLOCK"):
+        return None
+    try:
+        info = json.loads(run_command(["rex", "whoami", "--json"]))
+    except (OSError, subprocess.CalledProcessError, json.JSONDecodeError):
+        return None
+    session_id = info.get("session_id")
+    return session_id if isinstance(session_id, str) and session_id else None
+
+
 def inspect_session(session_id: str) -> dict:
     try:
         return json.loads(
@@ -127,7 +144,7 @@ def session_stats(session_id: str) -> str:
 
 def active_sessions(include_stats: bool = True) -> list[Entry]:
     data = json.loads(run_command(["rex", "ls", "--json"]))
-    current_session_id = os.getenv("REX_SESSION")
+    current = current_session_id() if include_stats else None
     # Session numbers match the ctrl+N session_goto binds in init.lua.
     entries: list[Entry] = []
     for number, session in enumerate(data.get("sessions", []), start=1):
@@ -135,7 +152,7 @@ def active_sessions(include_stats: bool = True) -> list[Entry]:
         label = session.get("label")
         if not (session_id and label):
             continue
-        marker = "*" if session_id == current_session_id else " "
+        marker = "*" if session_id == current else " "
         entries.append(
             Entry(
                 kind=EntryKind.ACTIVE_SESSION,
@@ -330,8 +347,8 @@ def resolve_client(client_id: str | None) -> str | None:
         key=lambda c: c.get("connected_at") or "",
         reverse=True,
     )
-    session = os.environ.get("REX_SESSION")
-    attached = [c for c in apps if session in (c.get("session_ids") or [])]
+    session = current_session_id()
+    attached = [c for c in apps if session and session in (c.get("session_ids") or [])]
     candidates = attached or apps
     return candidates[0].get("client_id") if candidates else None
 

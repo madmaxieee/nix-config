@@ -3,8 +3,8 @@
 
 Rex's built-in agent integrations only configure Claude Code, Codex, OpenCode,
 and Pi. This hook bridges `rex __internal session-start` into Antigravity's
-SessionStart hook JSON contract so new conversations learn their REX_SESSION /
-REX_BLOCK and name the Rex session after the task.
+SessionStart hook JSON contract so new conversations learn their REX_BLOCK
+and name the Rex session after the task.
 
 Usage (from ~/.gemini/config/hooks.json SessionStart):
   agy-session-start.py
@@ -46,7 +46,7 @@ def find_rex() -> str | None:
 
 
 def session_start_text() -> str | None:
-    if not os.environ.get("REX_SESSION") or not os.environ.get("REX_BLOCK"):
+    if not os.environ.get("REX_BLOCK"):
         return None
     rex = find_rex()
     if not rex:
