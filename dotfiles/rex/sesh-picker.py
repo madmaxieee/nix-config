@@ -290,7 +290,9 @@ def preview_session(session_id: str, title: str, lines: int = 30) -> None:
     block_id = window.get("focused_block_id") if window else None
     if block_id:
         try:
-            screen = run_command(["rex", "capture", "--block", block_id])
+            screen = run_command(
+                ["rex", "capture", "--session", session_id, "--block", block_id]
+            )
         except subprocess.CalledProcessError:
             screen = ""
         tail = screen.rstrip().splitlines()[-lines:]
